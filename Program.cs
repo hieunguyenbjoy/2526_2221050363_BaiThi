@@ -1,5 +1,9 @@
+using Microsoft.EntityFrameworkCore;
+using _2526_2221050363_BaiThi.Models;
 var builder = WebApplication.CreateBuilder(args);
-
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+builder.Services.AddDbContext<ApplicationDbContext>(options => 
+    options.UseSqlite(connectionString));
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
@@ -24,6 +28,4 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
-
-
 app.Run();
